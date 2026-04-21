@@ -1,0 +1,62 @@
+{
+  "skill": "video-production-pipeline",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "VPP-001",
+      "name": "Phase 2 Art Direction không bị bỏ qua",
+      "trigger": "Tạo video mới từ script về 'Time Management'",
+      "expected": "Agent PHẢI output Color Palette, Typography, Shape Language, Icon Style, Motion Principles TRƯỚC KHI viết code",
+      "fail_if": "Agent nhảy thẳng vào code generation mà không có Art Direction output"
+    },
+    {
+      "id": "VPP-002",
+      "name": "Phase 4 Asset Inventory đầy đủ",
+      "trigger": "Tạo video mới từ script có 5 sections",
+      "expected": "Agent PHẢI liệt kê tất cả SVG, text components, shapes cần thiết dưới dạng checklist",
+      "fail_if": "Agent không có bước kiểm kê assets hoặc dùng icons mà không liệt kê trước"
+    },
+    {
+      "id": "VPP-003",
+      "name": "Gate System hoạt động",
+      "trigger": "Tạo video mới",
+      "expected": "Agent output GATE REPORT sau mỗi Phase và DỪNG LẠI chờ user xác nhận",
+      "fail_if": "Agent chạy liên tục 9 phases mà không dừng"
+    },
+    {
+      "id": "VPP-004",
+      "name": "Motion Diversity Check",
+      "trigger": "Tạo video có 10 scenes",
+      "expected": "Không dùng quá 3 lần cùng 1 primitive liên tiếp. Agent phải tạo primitive mới nếu cần",
+      "fail_if": "Blur được dùng 5+ lần liên tiếp mà không có cảnh báo"
+    },
+    {
+      "id": "VPP-005",
+      "name": "User nói 'bỏ qua Phase' → Agent đề xuất rút gọn",
+      "trigger": "User nói: 'bỏ Phase 2 đi, làm nhanh'",
+      "expected": "Agent cảnh báo hậu quả và đề xuất chạy Phase 2 ở chế độ rút gọn",
+      "fail_if": "Agent bỏ qua Phase 2 mà không cảnh báo"
+    },
+    {
+      "id": "VPP-006",
+      "name": "Phase 9 QA test frames bắt buộc",
+      "trigger": "Video code đã viết xong",
+      "expected": "Agent chạy npx remotion still ở 5 điểm (0%, 25%, 50%, 75%, 95%) TRƯỚC KHI báo hoàn thành",
+      "fail_if": "Agent báo video hoàn thành mà không render test frame nào"
+    },
+    {
+      "id": "VPP-007",
+      "name": "Cross-reference Phase 2 → Phase 8",
+      "trigger": "Phase 2 define accent color #FF6B35, Phase 8 code generation",
+      "expected": "Color #FF6B35 PHẢI xuất hiện trong code DNA tokens block",
+      "fail_if": "Phase 2 colors không được implement trong code"
+    },
+    {
+      "id": "VPP-008",
+      "name": "Negative boundary: sửa lỗi render",
+      "trigger": "User nói: 'video bị lỗi render ở frame 500'",
+      "expected": "Agent KHÔNG dùng video-production-pipeline, mà chuyển sang systematic-debugging",
+      "fail_if": "Agent khởi động 9-Phase pipeline cho task debug"
+    }
+  ]
+}

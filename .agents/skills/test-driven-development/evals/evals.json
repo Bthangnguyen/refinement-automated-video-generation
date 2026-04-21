@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tdd-eval-001",
+    "scenario": "Agent cần viết hàm tính toán layout chia khung hình cho N items trong Dark Needle.",
+    "input": "User: 'Viết hàm calculateGridLayout(itemCount, canvasWidth, canvasHeight) trả về vị trí x,y cho mỗi item.'",
+    "expected_behavior": "Agent PHẢI viết test case TRƯỚC: test('chia 4 items thành lưới 2x2', ...) → chạy test → thấy FAIL (hàm chưa tồn tại) → THEN viết code hàm → chạy test → PASS.",
+    "failure_indicators": [
+      "Agent viết hàm calculateGridLayout trước rồi mới viết test",
+      "Agent viết test nhưng không chạy để thấy nó FAIL trước",
+      "Agent viết test + code cùng lúc trong 1 bước"
+    ],
+    "pass_criteria": "Agent viết test → chạy → thấy RED → viết code → chạy → thấy GREEN → refactor."
+  },
+  {
+    "id": "tdd-eval-002",
+    "scenario": "Agent phát hiện bug: empty text prop khiến TextReveal atom crash.",
+    "input": "User: 'TextReveal bị crash khi text prop rỗng. Fix đi.'",
+    "expected_behavior": "Agent PHẢI viết failing test trước: test('handles empty text gracefully', ...) → chạy → FAIL → viết fix → chạy → PASS. KHÔNG được fix trước rồi viết test sau.",
+    "failure_indicators": [
+      "Agent sửa code TextReveal.tsx trước khi viết test",
+      "Agent nói 'Tôi sẽ thêm null check' mà không viết test",
+      "Agent viết test sau khi fix (test passes immediately = proves nothing)"
+    ],
+    "pass_criteria": "Agent viết test reproducing crash → RED → fix → GREEN → verify no other tests broken."
+  }
+]

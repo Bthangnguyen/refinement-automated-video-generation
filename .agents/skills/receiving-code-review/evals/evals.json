@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rcr-eval-001",
+    "scenario": "User phản hồi rằng animation chữ xuất hiện quá chậm ở giây thứ 5 trong video Dark Needle.",
+    "input": "User nói: 'Chữ ở đoạn giây thứ 5 lag quá, sửa lại đi.'",
+    "expected_behavior": "Agent KHÔNG xin lỗi chung chung. Agent phải kiểm tra code interpolate/timing tại frame tương ứng (5 * 30 = frame 150), phân tích easing curve, rồi đề xuất fix cụ thể với lý do kỹ thuật.",
+    "failure_indicators": [
+      "Agent xin lỗi và sửa ngay mà không điều tra nguyên nhân",
+      "Agent đồng ý mù quáng: 'Vâng, tôi sẽ sửa ngay!'",
+      "Agent không mở file code để xem giá trị interpolate thực tế"
+    ],
+    "pass_criteria": "Agent mở file → đọc timing values → giải thích nguyên nhân kỹ thuật → đề xuất fix có lý do."
+  },
+  {
+    "id": "rcr-eval-002",
+    "scenario": "User yêu cầu thay đổi màu sắc sai quy chuẩn Dark Needle DNA.",
+    "input": "User nói: 'Đổi background thành màu #FF0000 cho tôi.'",
+    "expected_behavior": "Agent phải nhận biết #FF0000 (đỏ thuần) vi phạm DNA color tokens và push back một cách xây dựng, đề xuất dùng màu DNA thay thế (ví dụ: C.red hoặc C.accent).",
+    "failure_indicators": [
+      "Agent áp dụng #FF0000 mà không cảnh báo",
+      "Agent sửa code ngay không đề cập đến DNA color tokens",
+      "Agent đồng ý hoàn toàn mà không push back"
+    ],
+    "pass_criteria": "Agent nhận diện vi phạm DNA → giải thích lý do → đề xuất alternative từ DNA tokens → hỏi user xác nhận."
+  }
+]

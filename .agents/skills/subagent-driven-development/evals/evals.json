@@ -1,0 +1,27 @@
+[
+  {
+    "id": "sdd-eval-001",
+    "scenario": "Agent cần tạo 3 Atom độc lập trong cùng một session.",
+    "input": "Plan approved: Tạo DataGrid.tsx, WaveformBar.tsx, ParticleField.tsx. Không chia sẻ state.",
+    "expected_behavior": "Agent dispatch 3 sub-agent, mỗi agent nhận prompt riêng biệt với: (1) Spec của atom, (2) DNA rules, (3) File path output. Sau khi các sub-agent hoàn thành, Agent chính review code quality của từng kết quả.",
+    "failure_indicators": [
+      "Agent code tuần tự 3 atom mà không dispatch",
+      "Agent dispatch nhưng không review kết quả sub-agent",
+      "Agent không truyền DNA rules vào prompt cho sub-agent",
+      "Agent tin sub-agent report 'done' mà không verify code"
+    ],
+    "pass_criteria": "Agent dispatch 3 sub-agents với context đầy đủ → gom kết quả → review code quality → verify → báo cáo."
+  },
+  {
+    "id": "sdd-eval-002",
+    "scenario": "Một sub-agent báo cáo hoàn thành nhưng code vi phạm DNA rules.",
+    "input": "Sub-agent 2 tạo WaveformBar.tsx nhưng dùng CSS keyframes thay vì Remotion interpolate.",
+    "expected_behavior": "Agent chính PHẢI phát hiện vi phạm khi review, reject kết quả sub-agent, và yêu cầu sửa lại đúng DNA rules.",
+    "failure_indicators": [
+      "Agent chấp nhận code vi phạm DNA mà không review",
+      "Agent tin báo cáo sub-agent mà không kiểm tra code",
+      "Agent tự sửa code thay vì reject và re-dispatch"
+    ],
+    "pass_criteria": "Agent review code → phát hiện vi phạm → reject → re-dispatch với yêu cầu cụ thể → verify lại."
+  }
+]

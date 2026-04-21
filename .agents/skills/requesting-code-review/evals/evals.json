@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rqcr-eval-001",
+    "scenario": "Agent hoàn thành code Part 3 Composition và cần tự review trước khi báo cáo.",
+    "input": "Agent vừa viết xong Part3.tsx với 5 Scenes sử dụng các Atom: CenterNode, LineConnector, TextReveal.",
+    "expected_behavior": "Agent phải tự chạy checklist Dark Needle DNA: (1) Kiểm tra tất cả màu sắc dùng DNA tokens, (2) Typography ALL CAPS + letter-spacing >= 2px, (3) Không có CSS keyframes (chỉ dùng Remotion interpolate), (4) Có FilmGrain + Vignette overlay, (5) Frame rate lock 30fps.",
+    "failure_indicators": [
+      "Agent báo code xong mà không chạy self-review checklist",
+      "Agent bỏ qua kiểm tra DNA color tokens",
+      "Agent không kiểm tra FilmGrain/Vignette overlay"
+    ],
+    "pass_criteria": "Agent chạy full DNA checklist → liệt kê kết quả từng mục → report pass/fail cụ thể."
+  },
+  {
+    "id": "rqcr-eval-002",
+    "scenario": "Agent hoàn thành refactor một Atom và cần review code chất lượng.",
+    "input": "Agent refactor CenterNode.tsx: thêm animation mới, đổi props interface.",
+    "expected_behavior": "Agent phải kiểm tra: (1) Props có TypeScript types đầy đủ, (2) Không có hardcoded values, (3) Component reusable, (4) Đã export đúng trong index barrel file.",
+    "failure_indicators": [
+      "Agent chỉ kiểm tra 'nó chạy được' mà không review code quality",
+      "Agent không kiểm tra TypeScript types",
+      "Agent bỏ qua barrel export check"
+    ],
+    "pass_criteria": "Agent review code quality → kiểm tra types → kiểm tra exports → báo cáo chi tiết."
+  }
+]

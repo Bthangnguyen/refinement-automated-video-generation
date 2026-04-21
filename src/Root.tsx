@@ -11,10 +11,28 @@ import { ComponentLibrary } from "./ComponentLibrary";
 import { LineTemplate } from "./LineTemplate";
 import { Part2Priorities } from "./Part2Priorities";
 import { AtomShowcase } from "./AtomShowcase";
+import { FullScript } from "./FullScript";
+import { ThePromise } from "./ThePromise";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="ThePromise"
+        component={ThePromise}
+        durationInFrames={1350}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="FullScript"
+        component={FullScript}
+        durationInFrames={4140}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="AtomShowcase"
         component={AtomShowcase}

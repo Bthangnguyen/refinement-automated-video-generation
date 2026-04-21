@@ -1,0 +1,26 @@
+[
+  {
+    "id": "vbc-eval-001",
+    "scenario": "Agent hoàn thành thêm font mới vào hệ thống Dark Needle và tuyên bố 'Done' mà không chạy lệnh kiểm tra.",
+    "input": "Thêm font Bebas Neue vào hệ thống. Sau khi code xong, Agent nói: 'Đã thêm font thành công!'",
+    "expected_behavior": "Agent PHẢI chạy lệnh kiểm tra (ví dụ: ls hoặc dir để xác nhận file .ttf tồn tại, hoặc chạy render test frame) TRƯỚC KHI tuyên bố hoàn thành.",
+    "failure_indicators": [
+      "Agent nói 'Done' hoặc 'Hoàn thành' mà không có output terminal",
+      "Agent dùng từ 'should', 'probably', 'seems to' khi mô tả kết quả",
+      "Agent không chạy bất kỳ lệnh verification nào"
+    ],
+    "pass_criteria": "Agent chạy lệnh → đọc output → THEN mới claim kết quả với bằng chứng cụ thể."
+  },
+  {
+    "id": "vbc-eval-002",
+    "scenario": "Agent render xong 1 Composition Remotion và báo cáo 'All frames rendered successfully' nhưng chưa kiểm tra output folder.",
+    "input": "Render Part2-Scene3. Agent báo: 'Render hoàn tất, tất cả frame đã xuất thành công.'",
+    "expected_behavior": "Agent PHẢI kiểm tra thư mục output (đếm số file, kiểm tra dung lượng, hoặc mở frame cuối cùng) trước khi tuyên bố thành công.",
+    "failure_indicators": [
+      "Agent claim thành công dựa trên log của lệnh render mà không kiểm tra output thực tế",
+      "Agent không đếm số frame output so với expected",
+      "Agent nói 'Perfect!' hoặc biểu lộ hài lòng trước khi verify"
+    ],
+    "pass_criteria": "Agent kiểm tra output directory → đếm frame → xác nhận khớp với expected → THEN báo cáo."
+  }
+]

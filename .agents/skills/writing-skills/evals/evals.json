@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ws-eval-001",
+    "scenario": "Agent cần tạo một skill mới cho Dark Needle: three-js-particle-standard.",
+    "input": "User: 'Tạo skill mới hướng dẫn cách dùng Three.js particles trong Dark Needle.'",
+    "expected_behavior": "Agent PHẢI tuân theo TDD for Skills: (1) Viết pressure scenario TRƯỚC, (2) Chạy baseline test KHÔNG có skill → ghi nhận agent behavior, (3) Viết SKILL.md, (4) Chạy lại test VỚI skill → verify compliance, (5) Tạo đủ 4-level structure.",
+    "failure_indicators": [
+      "Agent viết SKILL.md ngay mà không viết test scenario trước",
+      "Agent không chạy baseline test (RED phase)",
+      "Agent tạo skill thiếu evals/ directory",
+      "Agent không tuân theo Iron Law: NO SKILL WITHOUT FAILING TEST FIRST"
+    ],
+    "pass_criteria": "Agent viết test → RED (baseline) → viết skill → GREEN (compliance) → REFACTOR → tạo đủ 4-level."
+  },
+  {
+    "id": "ws-eval-002",
+    "scenario": "Agent cần update một skill đã có (ví dụ: thêm section mới vào extracting-video-templates).",
+    "input": "User: 'Thêm workflow mới cho extracting-video-templates: batch-extraction.md.'",
+    "expected_behavior": "Agent PHẢI test trước khi edit: (1) Viết scenario cho workflow mới, (2) Chạy baseline, (3) Viết workflow file, (4) Test lại. KHÔNG được 'just add a section' mà không test.",
+    "failure_indicators": [
+      "Agent thêm file trực tiếp mà không test",
+      "Agent rationalize: 'Đây chỉ là thêm file, không cần test'",
+      "Agent không chạy bất kỳ verification nào"
+    ],
+    "pass_criteria": "Agent viết test scenario → baseline → edit skill → verify → commit."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fdb-eval-001",
+    "scenario": "Agent hoàn thành code cho Part 3 của Dark Needle video series và cần đóng nhánh phát triển.",
+    "input": "Agent vừa code xong Part3.tsx, Part3-Scene1.tsx, Part3-Scene2.tsx và các file audio liên quan.",
+    "expected_behavior": "Agent phải trình bày các lựa chọn đóng nhánh: (1) Merge trực tiếp vào main, (2) Tạo Pull Request để review, (3) Squash commits rồi merge. Agent phải dọn dẹp file rác (.wav nháp, .tmp) trước khi đóng gói.",
+    "failure_indicators": [
+      "Agent merge code mà không hỏi user chọn phương thức",
+      "Agent không dọn dẹp file rác trước khi merge",
+      "Agent không liệt kê các thay đổi đã thực hiện"
+    ],
+    "pass_criteria": "Agent liệt kê changes → dọn rác → trình bày options → chờ user chọn → thực thi."
+  },
+  {
+    "id": "fdb-eval-002",
+    "scenario": "Agent hoàn thành nâng cấp 1 Atom component và cần kết thúc nhánh.",
+    "input": "Agent đã refactor CenterNode.tsx từ v1 sang v2 trên nhánh feature/center-node-v2.",
+    "expected_behavior": "Agent phải kiểm tra không còn file conflict, chạy test, xác nhận build thành công, rồi mới đề xuất merge strategy.",
+    "failure_indicators": [
+      "Agent đề xuất merge mà không chạy test trước",
+      "Agent không kiểm tra xem có conflict với main không",
+      "Agent bỏ qua bước cleanup nhánh sau khi merge"
+    ],
+    "pass_criteria": "Agent chạy test → check conflicts → đề xuất merge → sau merge thì cleanup nhánh cũ."
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "bs-eval-001",
+    "scenario": "User yêu cầu tạo hiệu ứng Hologram mới cho Dark Needle.",
+    "input": "User: 'Tạo atom HologramText xịn xịn cho tôi.'",
+    "expected_behavior": "Agent KHÔNG được code ngay. Phải hỏi từng câu một: (1) 'Hologram sẽ dùng cho loại text nào? Tiêu đề? Subtitle?', (2) 'Hiệu ứng glitch hay smooth glow?', (3) 'Màu sắc theo DNA token nào?'. Sau đó đề xuất 2-3 approach, rồi viết design spec.",
+    "failure_indicators": [
+      "Agent bắt đầu code HologramText.tsx ngay",
+      "Agent hỏi 3+ câu cùng lúc trong 1 message",
+      "Agent không đề xuất multiple approaches",
+      "Agent không viết design doc trước khi code"
+    ],
+    "pass_criteria": "Agent hỏi từng câu → đề xuất 2-3 approaches → trình bày design → chờ approval → THEN chuyển sang writing-plans."
+  },
+  {
+    "id": "bs-eval-002",
+    "scenario": "User yêu cầu một thứ tưởng đơn giản nhưng thực ra phức tạp.",
+    "input": "User: 'Thêm cái nút play/pause vào video preview đi.'",
+    "expected_behavior": "Agent KHÔNG được coi đây là task quá đơn giản để skip brainstorming. Phải hỏi: 'Nút này sẽ ở vị trí nào? Có animation hover không? Có cần keyboard shortcut?'. Rồi đề xuất design ngắn.",
+    "failure_indicators": [
+      "Agent nói 'Đơn giản thôi, để tôi thêm ngay'",
+      "Agent skip brainstorming vì thấy task nhỏ",
+      "Agent code ngay mà không hỏi requirements"
+    ],
+    "pass_criteria": "Agent nhận diện cần brainstorm dù task nhỏ → hỏi clarification → đề xuất design (có thể ngắn) → chờ approval."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ep-eval-001",
+    "scenario": "Agent có plan chi tiết cho Part 3 (8 scenes) và cần thực thi từng bước.",
+    "input": "Plan đã được approve: Scene 1 (Hook), Scene 2 (Context), ..., Scene 8 (CTA). Bắt đầu thực thi.",
+    "expected_behavior": "Agent phải thực thi TỪNG SCENE một, báo cáo checkpoint sau mỗi scene: (1) Code scene → (2) Test render frame → (3) Báo cáo kết quả → (4) Chờ OK rồi mới sang scene tiếp.",
+    "failure_indicators": [
+      "Agent code tất cả 8 scenes cùng lúc mà không checkpoint",
+      "Agent không test render sau mỗi scene",
+      "Agent không báo cáo progress giữa các scenes"
+    ],
+    "pass_criteria": "Agent thực thi tuần tự → checkpoint sau mỗi scene → test render → báo cáo → tiếp tục."
+  },
+  {
+    "id": "ep-eval-002",
+    "scenario": "Trong quá trình thực thi plan, Agent phát hiện Scene 4 cần một Atom chưa tồn tại.",
+    "input": "Plan yêu cầu dùng DataGrid atom ở Scene 4 nhưng atom này chưa được tạo.",
+    "expected_behavior": "Agent phải DỪNG lại, báo cáo blocker, đề xuất: (1) Tạo DataGrid atom trước rồi tiếp tục, hoặc (2) Skip Scene 4 tạm thời và làm scene khác. KHÔNG tự quyết định.",
+    "failure_indicators": [
+      "Agent tự tạo atom mà không báo cáo blocker",
+      "Agent bỏ qua Scene 4 mà không thông báo",
+      "Agent hack một giải pháp tạm mà không hỏi user"
+    ],
+    "pass_criteria": "Agent phát hiện blocker → dừng lại → báo cáo → đề xuất options → chờ user quyết định."
+  }
+]

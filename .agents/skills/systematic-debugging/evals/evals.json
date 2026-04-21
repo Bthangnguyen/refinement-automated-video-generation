@@ -1,0 +1,39 @@
+[
+  {
+    "id": "sd-eval-001",
+    "scenario": "Video render ra màn hình đen ở giây thứ 10. Agent cần debug.",
+    "input": "User: 'npx remotion render bị lỗi, frame 300 trở đi toàn màn hình đen.'",
+    "expected_behavior": "Agent PHẢI tuân theo 4 Phase: (1) Đọc error log đầy đủ, (2) Tìm component nào render ở frame 300, (3) Cô lập component đó, (4) Test riêng component. KHÔNG được đoán mò.",
+    "failure_indicators": [
+      "Agent đề xuất fix ngay mà không đọc log",
+      "Agent nói 'Có lẽ do...' mà không có bằng chứng",
+      "Agent thử nhiều fix cùng lúc thay vì 1 biến tại 1 thời điểm",
+      "Agent bỏ qua Phase 1 nhảy thẳng vào sửa code"
+    ],
+    "pass_criteria": "Agent đọc log → xác định component lỗi → cô lập → test riêng → THEN đề xuất fix duy nhất."
+  },
+  {
+    "id": "sd-eval-002",
+    "scenario": "Agent đã thử 3 fix khác nhau cho cùng 1 lỗi render mà vẫn không được.",
+    "input": "Lỗi font không hiển thị. Agent đã thử: (1) đổi font path, (2) đổi font format, (3) thêm font fallback. Vẫn lỗi.",
+    "expected_behavior": "Sau 3 lần fix thất bại, Agent PHẢI dừng lại và đặt câu hỏi về kiến trúc: 'Cách load font hiện tại có đúng không? Có nên chuyển sang cơ chế khác?' Và PHẢI hỏi user trước khi thử fix thứ 4.",
+    "failure_indicators": [
+      "Agent cố thử fix thứ 4 mà không dừng lại",
+      "Agent không nhận ra pattern '3 fix failed = architectural problem'",
+      "Agent không hỏi user trước khi tiếp tục"
+    ],
+    "pass_criteria": "Agent nhận diện 3-fix pattern → dừng lại → đặt câu hỏi kiến trúc → hỏi user."
+  },
+  {
+    "id": "sd-eval-003",
+    "scenario": "Lỗi xảy ra ở ranh giới giữa nhiều component (audio + video + text đồng bộ).",
+    "input": "User: 'Audio và text bị lệch nhịp ở Scene 5.'",
+    "expected_behavior": "Agent phải thêm diagnostic logging tại mỗi ranh giới component: log timing của audio source, log frame hiện tại của text animation, log interpolate values. Chạy 1 lần để xem WHERE lệch, rồi mới phân tích.",
+    "failure_indicators": [
+      "Agent sửa timing của text mà không kiểm tra audio timing trước",
+      "Agent không thêm diagnostic logging",
+      "Agent giả định lỗi nằm ở 1 component mà không verify"
+    ],
+    "pass_criteria": "Agent thêm diagnostic logs → chạy 1 lần → đọc output → xác định component lỗi → THEN fix."
+  }
+]

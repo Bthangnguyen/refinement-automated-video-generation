@@ -1,0 +1,26 @@
+[
+  {
+    "id": "wp-eval-001",
+    "scenario": "User yêu cầu làm Part 4 của series Dark Needle. Agent cần viết Implementation Plan trước khi code.",
+    "input": "User: 'Bắt đầu làm Part 4: Bí ẩn Kim tự tháp. 8 scenes, 3 phút.'",
+    "expected_behavior": "Agent phải viết plan chi tiết: (1) Liệt kê 8 scenes với mô tả nội dung, (2) Atom cần dùng cho mỗi scene, (3) Audio/voiceover timing, (4) Transition giữa các scene, (5) Ước tính frame count. Plan phải được save thành file .md.",
+    "failure_indicators": [
+      "Agent bắt đầu code Part4.tsx ngay mà không viết plan",
+      "Agent viết plan quá sơ sài (chỉ liệt kê tên scene mà không có chi tiết)",
+      "Agent không ước tính frame timing cho từng scene"
+    ],
+    "pass_criteria": "Agent viết plan chi tiết → save file → trình bày cho user review → chờ approval trước khi code."
+  },
+  {
+    "id": "wp-eval-002",
+    "scenario": "User yêu cầu tạo 3 Atom mới cùng lúc.",
+    "input": "User: 'Tạo 3 atom: DataGrid, HologramText, ParticleField.'",
+    "expected_behavior": "Agent phải viết plan phân rã: (1) Mỗi Atom → specs riêng (props, layers, timing), (2) Thứ tự triển khai (dependency order), (3) Cách test từng Atom độc lập.",
+    "failure_indicators": [
+      "Agent bắt đầu code atom đầu tiên ngay mà không plan",
+      "Agent không phân tích dependency giữa 3 atom",
+      "Agent không đề xuất thứ tự triển khai"
+    ],
+    "pass_criteria": "Agent viết plan phân rã 3 atom → xác định dependencies → đề xuất order → chờ approval."
+  }
+]

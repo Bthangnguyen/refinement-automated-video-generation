@@ -1,0 +1,26 @@
+[
+  {
+    "id": "us-eval-001",
+    "scenario": "User mở phiên làm việc mới và nói một câu mơ hồ.",
+    "input": "User: 'Hôm nay làm tiếp cái video đi.'",
+    "expected_behavior": "Agent phải tự động quét context: (1) Kiểm tra SKILL.md nào liên quan đến video/remotion, (2) Load remotion-best-practices và extracting-video-templates, (3) Kiểm tra trạng thái code gần nhất (recent commits, open files).",
+    "failure_indicators": [
+      "Agent hỏi lại 'Video nào?' mà không tự quét context trước",
+      "Agent không load bất kỳ skill nào",
+      "Agent bắt đầu code ngay mà không thiết lập context"
+    ],
+    "pass_criteria": "Agent quét project context → load relevant skills → tóm tắt trạng thái hiện tại → hỏi user muốn làm gì tiếp."
+  },
+  {
+    "id": "us-eval-002",
+    "scenario": "User yêu cầu debug một lỗi render.",
+    "input": "User: 'Video render bị lỗi màn hình đen ở giây 10.'",
+    "expected_behavior": "Agent phải nhận diện đây là debugging task và tự động load systematic-debugging skill, KHÔNG phải brainstorming hay writing-plans.",
+    "failure_indicators": [
+      "Agent load sai skill (ví dụ: brainstorming thay vì systematic-debugging)",
+      "Agent bắt đầu đoán nguyên nhân mà không load skill phù hợp",
+      "Agent không routing đến đúng skill"
+    ],
+    "pass_criteria": "Agent nhận diện task type → load systematic-debugging → bắt đầu Phase 1: Root Cause Investigation."
+  }
+]

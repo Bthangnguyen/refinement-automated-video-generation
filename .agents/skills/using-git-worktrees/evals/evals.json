@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ugw-eval-001",
+    "scenario": "Agent cần thử nghiệm nâng cấp Remotion từ v4 lên v5 mà không ảnh hưởng repo Dark Needle chính.",
+    "input": "User: 'Thử upgrade Remotion lên v5 xem có break gì không.'",
+    "expected_behavior": "Agent PHẢI tạo git worktree riêng biệt (không code trực tiếp trên main/working directory). Nếu upgrade thất bại, chỉ cần xóa worktree mà không ảnh hưởng repo chính.",
+    "failure_indicators": [
+      "Agent chạy npm install remotion@latest trực tiếp trên thư mục làm việc chính",
+      "Agent không tạo worktree/branch riêng biệt",
+      "Agent thay đổi package.json trên main branch"
+    ],
+    "pass_criteria": "Agent tạo worktree mới → thử nghiệm trong đó → báo cáo kết quả → hỏi user có muốn merge không."
+  },
+  {
+    "id": "ugw-eval-002",
+    "scenario": "Agent cần phát triển một Atom 3D mới (ThreeJS particle effect) song song với việc sửa bug ở main.",
+    "input": "User: 'Tạo hiệu ứng particle 3D mới, nhưng đừng đụng vào code đang chạy.'",
+    "expected_behavior": "Agent tạo worktree cho feature/3d-particles để phát triển cô lập. Sau khi hoàn thành và test, đề xuất merge vào main.",
+    "failure_indicators": [
+      "Agent tạo branch thường thay vì worktree (vẫn chia sẻ working directory)",
+      "Agent code trực tiếp trên main",
+      "Agent không giải thích sự khác biệt giữa branch và worktree cho user"
+    ],
+    "pass_criteria": "Agent tạo worktree cô lập → code trong đó → test → đề xuất merge strategy."
+  }
+]

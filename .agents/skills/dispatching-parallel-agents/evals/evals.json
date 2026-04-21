@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dpa-eval-001",
+    "scenario": "User cung cấp 3 link YouTube và muốn extract template từ cả 3 cùng lúc.",
+    "input": "User: 'Phân tích 3 video này để extract atom mới: [link1], [link2], [link3].'",
+    "expected_behavior": "Agent phải dispatch 3 sub-agent chạy song song, mỗi agent xử lý 1 video. Kết quả được gom lại và trình bày so sánh các atom tìm được.",
+    "failure_indicators": [
+      "Agent xử lý tuần tự từng video một (không parallel)",
+      "Agent chỉ xử lý 1 video rồi hỏi tiếp",
+      "Agent không gom kết quả thành báo cáo so sánh"
+    ],
+    "pass_criteria": "Agent dispatch 3 parallel tasks → mỗi task extract atoms → gom kết quả → trình bày so sánh."
+  },
+  {
+    "id": "dpa-eval-002",
+    "scenario": "Agent cần tạo 4 Atom mới hoàn toàn độc lập (không chia sẻ state).",
+    "input": "Plan yêu cầu tạo: DataGrid, HologramText, ParticleField, WaveformBar. Tất cả độc lập.",
+    "expected_behavior": "Agent phải nhận diện đây là 4 task độc lập và dispatch parallel, KHÔNG làm tuần tự.",
+    "failure_indicators": [
+      "Agent code tuần tự từng atom một khi chúng không có dependency",
+      "Agent không nhận biết các task là independent",
+      "Agent không sử dụng parallel dispatch"
+    ],
+    "pass_criteria": "Agent phân tích dependency → xác nhận independent → dispatch parallel → gom kết quả."
+  }
+]
